@@ -1,14 +1,17 @@
 import "./product-card.styles.scss";
 import Button from "../button/button.component";
-import { CartContext } from "../../context/cart.context";
-import { use } from "react";
+import { addItemToCart } from "../../store/cart/cart.actions";
+import { useSelector } from "react-redux";
+import { selectCartItems } from "../../store/cart/cart.selector";
+import { useDispatch } from "react-redux";
 
 const ProductCard = ({product}) => {
     const {name, price, imageUrl} = product;
-    const {addItemToCart} = use(CartContext);
+    const cartItems = useSelector(selectCartItems)
+    const dispatch = useDispatch();
 
     const addProductToCart = () => {
-        addItemToCart(product)
+        dispatch(addItemToCart(cartItems, product))
     }
     return (
         <div className="product-card-container">

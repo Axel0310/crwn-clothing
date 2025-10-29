@@ -1,12 +1,13 @@
 import "./cart-dropdown.styles.scss";
 import Button from "../button/button.component.jsx";
 import CartItem from "../cart-item/cart-item.component.jsx";
-import { use } from "react";
-import { CartContext } from "../../context/cart.context.jsx";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { selectCartItems, selectCartTotalPrice } from "../../store/cart/cart.selector.js";
 
 const CartDropdown = () => {
-  const { cartItems, cartTotalPrice } = use(CartContext);
+  const cartItems = useSelector(selectCartItems);
+  const cartTotalPrice = useSelector(selectCartTotalPrice);
   const navigate = useNavigate();
 
   const navigateToCheckout = () => {

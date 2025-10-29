@@ -1,10 +1,11 @@
 import "./checkout.styles.scss";
 import CheckoutItem from "../../components/checkout-row/checkout-item.component";
-import { use } from "react";
-import { CartContext } from "../../context/cart.context";
+import { useSelector } from "react-redux";
+import { selectCartItems, selectCartTotalPrice } from "../../store/cart/cart.selector";
 
 const Checkout = () => {
-  const { cartItems, cartTotalPrice } = use(CartContext);
+  const cartItems = useSelector(selectCartItems);
+  const cartTotalPrice = useSelector(selectCartTotalPrice);
 
   return (
     <div className="checkout-container">

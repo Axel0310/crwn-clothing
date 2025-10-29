@@ -1,3 +1,5 @@
+// File not used anymore but kept as example
+
 import { createContext, useReducer } from "react";
 import {
   cartReducer,

@@ -1,14 +1,17 @@
 import "./checkout-item.styles.scss";
-import { use } from "react";
-import { CartContext } from "../../context/cart.context";
+import { useSelector } from "react-redux";
+import { selectCartItems } from "../../store/cart/cart.selector";
+import { addItemToCart, removeItemFromCart, deleteItemFromCart } from "../../store/cart/cart.actions";
+import { useDispatch } from "react-redux";
 
 const CheckoutItem = ({ item }) => {
   const { id, imageUrl, name, quantity, price } = item;
-  const { addItemToCart, removeItemFromCart, deleteItemFromCart } = use(CartContext);
+  const cartItems = useSelector(selectCartItems);
+  const dispatch = useDispatch();
 
-  const handleIncreaseItem = () => addItemToCart(item);
-  const handleDecreaseItem = () => removeItemFromCart(id);
-  const handleDeleteItem = () => deleteItemFromCart(id);
+  const handleIncreaseItem = () => dispatch(addItemToCart(cartItems, item));
+  const handleDecreaseItem = () => dispatch(removeItemFromCart(cartItems, id));
+  const handleDeleteItem = () => dispatch(deleteItemFromCart(cartItems, id));
 
   return (
     <div className="checkout-item-container">
