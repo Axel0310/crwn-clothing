@@ -1,17 +1,16 @@
-import { CART_ACTION_TYPE } from "../../reducers/cart-reducer/cart-reducer";
+import { CART_ACTION_TYPES } from "./cart.types";
 import { createAction } from "../../helpers/reducer.helper";
 import { addToCart, removeFromCart, deleteFromCart } from "../../helpers/cart.helper";
 
 export const setCartItems = (cartItems) => {
-    return createAction(CART_ACTION_TYPE.SET_CART_ITEMS, cartItems);
+    return createAction(CART_ACTION_TYPES.SET_CART_ITEMS, cartItems);
 }
 
 export const toggleCartDropdown = () => {
-  return createAction(CART_ACTION_TYPE.TOGGLE_CART_DROPDOWN)
+  return createAction(CART_ACTION_TYPES.TOGGLE_CART_DROPDOWN)
 }
 
 export const addItemToCart = (cartItems, productToAdd) => {
-    console.log("cartItems => ", cartItems)
     const updatedCartItems = addToCart(cartItems, productToAdd);
     return setCartItems(updatedCartItems);
   };

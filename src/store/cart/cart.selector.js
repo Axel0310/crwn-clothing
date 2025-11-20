@@ -1,17 +1,24 @@
 import { getTotalNumberOfItems, getCartTotalPrice } from "../../helpers/cart.helper";
+import { createSelector } from "reselect";
 
-export const selectCartItems = (state) => {
-    return state.cart.cartItems;
-}
+const selectCartReducer = state => state.cart;
 
-export const selectIsCartDropdownDisplayed = (state) => {
-    return state.cart.isCartDropdownDisplayed;
-}
+export const selectCartItems = createSelector(
+    [selectCartReducer],
+    (cart) => cart.cartItems
+);
 
-export const selectCartCount = (state) => {
-    return getTotalNumberOfItems(state.cart.cartItems);
-}
+export const selectIsCartDropdownDisplayed = createSelector(
+    [selectCartReducer],
+    (cart) => cart.isCartDropdownDisplayed
+);
 
-export const selectCartTotalPrice = (state) => {
-    return getCartTotalPrice(state.cart.cartItems);
-}
+export const selectCartCount = createSelector(
+    [selectCartReducer],
+    (cart) => getTotalNumberOfItems(cart.cartItems)
+);
+
+export const selectCartTotalPrice = createSelector(
+    [selectCartReducer],
+    (cart) => getCartTotalPrice(cart.cartItems)
+);
